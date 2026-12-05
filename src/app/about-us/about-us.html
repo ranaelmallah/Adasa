@@ -1,0 +1,178 @@
+
+<div class="about-wrapper" dir="rtl">
+
+  <section class="hero-section">
+    <div class="container text-center">
+
+      <div class="badge-wrapper">
+        <span class="about-badge">
+          <span class="dot-sm"></span>
+          <span class="dot-lg"></span>
+          <span>من نحن</span>
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        مهمتنا هي
+        <span class="text-gradient-orange">الإعلام والإلهام</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك المعرفة والإلهام
+        مع مجتمع المصورين ونساعدهم على تطوير مهاراتهم.
+      </p>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <i class="bi bi-people-fill stat-icon"></i>
+          <div class="stat-number">+2مليون</div>
+          <div class="stat-label">قارئ شهرياً</div>
+        </div>
+
+        <div class="stat-card">
+          <i class="bi bi-newspaper stat-icon"></i>
+          <div class="stat-number">+500</div>
+          <div class="stat-label">مقالة منشورة</div>
+        </div>
+
+        <div class="stat-card">
+          <i class="bi bi-pen-fill stat-icon"></i>
+          <div class="stat-number">+50</div>
+          <div class="stat-label">كاتب خبير</div>
+        </div>
+
+        <div class="stat-card">
+          <i class="bi bi-book-half stat-icon"></i>
+          <div class="stat-number">+15</div>
+          <div class="stat-label">تصنيف</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+
+      <div class="values-header">
+        <span class="accent-bar"></span>
+        <h2 class="values-title">قيمنا</h2>
+        <span class="accent-bar"></span>
+      </div>
+
+      <p class="values-subtitle">
+        المبادئ التي توجه كل ما نقوم بإنشائه
+      </p>
+
+      <div class="values-grid">
+
+        <div class="value-card">
+          <i class="bi bi-bullseye value-icon"></i>
+          <h3 class="value-card-title">الجودة أولاً</h3>
+          <p class="value-card-desc">محتوى مدروس ومكتوب بخبرة</p>
+        </div>
+
+        <div class="value-card">
+          <i class="bi bi-lightning-fill value-icon"></i>
+          <h3 class="value-card-title">تركيز عملي</h3>
+          <p class="value-card-desc">أمثلة واقعية يمكنك تطبيقها اليوم</p>
+        </div>
+
+        <div class="value-card">
+          <i class="bi bi-handshake value-icon"></i>
+          <h3 class="value-card-title">المجتمع</h3>
+          <p class="value-card-desc">تعلم مع آلاف المصورين</p>
+        </div>
+
+        <div class="value-card">
+          <i class="bi bi-arrow-repeat value-icon"></i>
+          <h3 class="value-card-title">دائماً محدث</h3>
+          <p class="value-card-desc">أحدث الاتجاهات وأفضل الممارسات</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+
+      <span class="team-badge">
+        <span class="dot-lg"></span>
+        <span>فريقنا</span>
+      </span>
+
+      <h2 class="team-title">تعرف على كتابنا</h2>
+
+      <p class="team-subtitle">
+        فريقنا من المصورين والكتاب ذوي الخبرة شغوفون بمشاركة معرفتهم مع المجتمع.
+      </p>
+
+      <div class="team-grid">
+
+        @for (member of teamMembers; track member.name) {
+          <div class="team-card">
+
+            <div class="avatar-wrapper">
+              <img
+                [src]="member.image"
+                [alt]="member.name"
+                class="avatar-img"
+              />
+
+              <span class="verified-badge">
+                <i class="bi bi-check"></i>
+              </span>
+            </div>
+
+            <h3 class="member-name">{{ member.name }}</h3>
+            <p class="member-role">{{ member.role }}</p>
+
+            <div class="social-links">
+              @for (social of member.socialLinks; track social.platform) {
+                <a
+                  [href]="social.url"
+                  class="social-btn"
+                  [attr.aria-label]="social.platform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi" [class]="social.icon"></i>
+                </a>
+              }
+            </div>
+
+          </div>
+        }
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+
+      <h2 class="cta-title">لديك أسئلة؟ دعنا نتحدث!</h2>
+
+      <p class="cta-subtitle">
+        نحب أن نسمع منك... لا تتردد في التواصل.
+      </p>
+
+      <div class="cta-actions">
+
+        <a routerLink="/about" class="cta-btn cta-btn-dark">
+          <i class="bi bi-envelope"></i>
+          <span>تواصل معنا</span>
+        </a>
+
+        <a routerLink="/blog" class="cta-btn cta-btn-outline">
+          <span>تصفح المقالات</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</div>

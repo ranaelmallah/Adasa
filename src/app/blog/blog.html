@@ -1,0 +1,70 @@
+
+<div class="blog-wrapper" dir="rtl">
+
+  <section class="blog-hero text-center">
+    <div class="container">
+
+      <span class="blog-badge">
+        <span class="dot-sm"></span>
+        <i class="bi bi-journal-text"></i>
+        <span>مدونتنا</span>
+      </span>
+
+      <h1 class="blog-title">
+        استكشف
+        <span class="text-gradient-orange">مقالاتنا</span>
+      </h1>
+
+      <p class="blog-subtitle">
+        اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+      </p>
+
+    </div>
+  </section>
+
+  <app-category
+    [categories]="categories"
+    (categorySelected)="filterPosts($event)"
+  ></app-category>
+
+  <section class="articles-section">
+    <div class="container">
+
+      <div class="articles-toolbar">
+
+        <p class="results-count">
+          {{ filteredPosts.length }} مقالات
+        </p>
+
+        <div class="view-toggle">
+
+          <button
+            type="button"
+            [class.active]="layout === 'list'"
+            (click)="changeLayout('list')"
+            aria-label="List view"
+          >
+            <i class="bi bi-list-ul"></i>
+          </button>
+
+          <button
+            type="button"
+            [class.active]="layout === 'grid'"
+            (click)="changeLayout('grid')"
+            aria-label="Grid view"
+          >
+            <i class="bi bi-grid-fill"></i>
+          </button>
+
+        </div>
+      </div>
+      <app-posts
+        [posts]="filteredPosts"
+        [layout]="layout"
+        [showPagination]="true"
+      ></app-posts>
+
+    </div>
+  </section>
+
+</div>

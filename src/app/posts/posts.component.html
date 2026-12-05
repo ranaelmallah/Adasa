@@ -1,0 +1,108 @@
+<section class="posts-section">
+  <div
+    class="articles-list"
+    [class.grid-layout]="layout === 'grid'"
+    [class.list-layout]="layout === 'list'"  
+  >
+    @for (post of displayedPosts; track post.id) {
+      <article class="article-card">
+
+        <div class="post-image">
+          <img [src]="post.image" [alt]="post.title" />
+          @if (post.featured) {
+            <span class="featured-label">
+              مميز <span>★</span>
+            </span>
+          }
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="category">{{ post.category }}</span>
+
+            <span class="reading-time">
+              {{ post.readTime }}
+              <i class="bi bi-clock"></i>
+            </span>
+          </div>
+
+          <h2>{{ post.title }}</h2>
+
+          <p class="article-description">
+            {{ post.excerpt }}
+          </p>
+
+          <!-- Footer -->
+          <div class="article-footer">
+
+            <div class="author">
+              <img
+                [src]="post.author.avatar"
+                [alt]="post.author.name"
+              />
+
+              <div class="author-info">
+                <span class="author-name">
+                  {{ post.author.name }}
+                </span>
+              </div>
+
+              <span class="author-dot"></span>
+            </div>
+
+            <a
+              class="read-more"
+              routerLink="/blog"
+            >
+              اقرأ المقال <span>←</span>
+            </a>
+
+          </div>
+        </div>
+
+      </article>
+
+    } @empty {
+      <p class="empty-message">
+        لا توجد مقالات متاحة حالياً.
+      </p>
+    }
+
+  </div>
+
+  @if (layout === 'grid' && showPagination && totalPages > 1) {
+
+    <div class="pagination">
+
+      <button
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)"
+      >
+        ‹
+      </button>
+
+      @for (page of pageNumbers; track page) {
+        <button
+          class="page-btn"
+          [class.active]="currentPage === page"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+
+      <button
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)"
+      >
+        ›
+      </button>
+
+    </div>
+
+    <p class="pagination-info">
+      الصفحة {{ currentPage }} من {{ totalPages }}
+    </p>
+  }
+</section>

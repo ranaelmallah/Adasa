@@ -1,0 +1,767 @@
+/* =====================================================
+   1. GLOBAL
+===================================================== */
+
+:host {
+  display: block;
+  font-family: "Cairo", "Tajawal", sans-serif;
+  background: #090909;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* =====================================================
+   2. SHARED COMPONENTS
+===================================================== */
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 17px;
+  border: 1px solid rgba(255, 115, 0, 0.3);
+  background: rgba(255, 115, 0, 0.07);
+  border-radius: 50px;
+  color: #ff7900;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff7200;
+  box-shadow: 0 0 12px rgba(255, 114, 0, 0.5);
+}
+
+/* =====================================================
+   3. HERO
+===================================================== */
+
+.hero {
+  min-height: 740px;
+  position: relative;
+  overflow: hidden;
+  background-color: #090909;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 25%, rgba(255, 105, 0, 0.09), transparent 35%),
+    radial-gradient(ellipse at 85% 65%, rgba(255, 105, 0, 0.06), transparent 35%);
+  background-size:
+    59px 59px,
+    59px 59px,
+    auto,
+    auto;
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: auto;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+/* Welcome badge */
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 105, 0, 0.4);
+  border-radius: 30px;
+  background-color: rgba(255, 105, 0, 0.08);
+  color: #ddd;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background-color: #ff6900;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff6900;
+}
+
+/* Heading */
+
+.hero h1 {
+  color: white;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.hero h1 span {
+  color: #ff9100;
+}
+
+.hero-description {
+  color: #a3a3a3;
+  font-size: 21px;
+  line-height: 1.8;
+  margin: 25px 0 45px;
+}
+
+/* Buttons */
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background-color: #ff6900;
+  color: white;
+  border: 1px solid #ff6900;
+}
+
+.primary-btn:hover {
+  background-color: #e85e00;
+  border-color: #e85e00;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: white;
+  border: 1px solid #383838;
+}
+
+.secondary-btn:hover {
+  border-color: #ff6900;
+  color: #ff9100;
+}
+
+/* Statistics */
+
+.stat-card {
+  width: 155px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 70px;
+  background-color: #151515;
+  border: 1px solid #292929;
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  border-color: rgba(255, 105, 0, 0.4);
+  transform: translateY(-4px);
+}
+
+.stat-card i {
+  color: #ff6900;
+  font-size: 25px;
+}
+
+.stat-card h3 {
+  color: #ff9100;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.stat-card span {
+  color: #777;
+  font-size: 13px;
+}
+
+/* =====================================================
+   4. FEATURED ARTICLES SECTION
+===================================================== */
+
+.articles-page {
+  background:
+    radial-gradient(ellipse at top right, rgba(255, 105, 0, 0.055), transparent 40%),
+    #0a0a0a;
+  color: #fff;
+  padding: 65px 30px 100px;
+}
+
+.articles-container {
+  max-width: 1210px;
+  margin: auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 55px;
+}
+
+.header-content {
+  text-align: right;
+}
+
+.header-content h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.header-content p {
+  color: #858585;
+  font-size: 15px;
+  margin-top: 23px;
+}
+
+.view-all-btn {
+  border: none;
+  background: linear-gradient(135deg, #ff7900, #ff4c00);
+  color: white;
+  border-radius: 12px;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.view-all-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 93, 0, 0.2);
+  color: white;
+}
+
+.arrow {
+  font-size: 24px;
+  line-height: 14px;
+}
+
+/* =====================================================
+   5. CATEGORIES
+===================================================== */
+
+.categories-section {
+  background: #101010;
+  min-height: 750px;
+  padding: 100px 25px;
+  border-top: 1px solid #242424;
+  border-bottom: 1px solid #242424;
+}
+
+.categories-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.categories-header .section-badge {
+  margin-bottom: 15px;
+}
+
+.categories-header h2,
+.latest-articles-section h2 {
+  color: #fff;
+  font-size: clamp(35px, 5vw, 58px);
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.categories-header p,
+.latest-articles-section p {
+  color: #888;
+  font-size: 16px;
+  margin-top: 18px;
+}
+
+/* Category cards */
+
+.category-card {
+  min-height: 165px;
+  background: #161616;
+  border: 1px solid #272727;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  background: #1b1b1b;
+  border-color: rgba(255, 105, 0, 0.45);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 105, 0, 0.08);
+  border: 1px solid rgba(255, 105, 0, 0.25);
+  margin-bottom: 18px;
+  transition: 0.3s ease;
+}
+
+.category-icon i {
+  color: #ff6900;
+  font-size: 21px;
+}
+
+.category-card:hover .category-icon {
+  background: rgba(255, 105, 0, 0.15);
+  border-color: #ff6900;
+}
+
+.category-card h3 {
+  color: #f3f3f3;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.category-count {
+  color: #737373;
+  font-size: 12px;
+}
+
+/* Latest articles */
+
+.latest-articles-section {
+  background: #0a0a0a;
+}
+
+/* =====================================================
+   6. NEWSLETTER
+===================================================== */
+
+.newsletter-section {
+  width: 100%;
+  min-height: 550px;
+  padding: 70px 20px 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a0a;
+  border-top: 1px solid #252525;
+  border-bottom: 1px solid #252525;
+}
+
+.newsletter-card {
+  width: 100%;
+  max-width: 832px;
+  min-height: 438px;
+  padding: 62px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #161616;
+  border: 1px solid #292929;
+  border-radius: 24px;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter-card:hover {
+  border-color: #333;
+}
+
+/* Icon */
+
+.newsletter-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ff5900;
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+
+.newsletter-icon i {
+  font-size: 27px;
+  color: #fff;
+}
+
+/* Heading */
+
+.newsletter-card h2 {
+  margin: 0 0 15px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.newsletter-card h2 span {
+  color: #ff7900;
+}
+
+/* Description */
+
+.newsletter-description {
+  margin: 0 0 34px;
+  color: #929292;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Form */
+
+.newsletter-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  height: 57px;
+  padding: 0 18px;
+  background: #090909;
+  border: 1px solid #2c2c2c;
+  border-radius: 13px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter-form input::placeholder {
+  color: #777;
+}
+
+.newsletter-form input:focus {
+  border-color: #ff6900;
+}
+
+.newsletter-form button {
+  height: 57px;
+  min-width: 140px;
+  padding: 0 25px;
+  background: #ff5900;
+  border: 1px solid #ff5900;
+  border-radius: 13px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.newsletter-form button:hover {
+  background: #e95100;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(255, 89, 0, 0.15);
+}
+
+.newsletter-form button:active {
+  transform: scale(0.98);
+}
+
+/* Benefits and avatars */
+
+.newsletter-benefits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.newsletter-benefits strong {
+  color: #ddd;
+  font-weight: 600;
+}
+
+.separator {
+  color: #454545;
+}
+
+.subscriber-avatars {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+}
+
+.subscriber-avatars img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #161616;
+  margin-left: -8px;
+}
+
+.subscriber-avatars img:first-child {
+  margin-left: 0;
+}
+
+/* =====================================================
+   7. RESPONSIVE
+===================================================== */
+
+@media (max-width: 992px) {
+  .categories-section {
+    padding: 75px 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .articles-page {
+    padding: 45px 20px 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hero */
+
+  .hero-content {
+    padding: 65px 15px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .statistics {
+    margin-top: 45px;
+  }
+
+  .stat-card {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* Newsletter */
+
+  .newsletter-section {
+    min-height: auto;
+    padding: 55px 20px;
+  }
+
+  .newsletter-card {
+    min-height: auto;
+    padding: 45px 25px;
+  }
+
+  .newsletter-card h2 {
+    font-size: 28px;
+  }
+
+  .newsletter-description {
+    font-size: 14px;
+  }
+
+  .newsletter-benefits {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 650px) {
+  /* Articles header */
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+
+  .view-all-btn {
+    align-self: flex-start;
+  }
+
+  .header-content h1 {
+    font-size: 32px;
+  }
+
+  .header-content p {
+    margin-top: 12px;
+  }
+
+  /* Categories */
+
+  .categories-header {
+    margin-bottom: 40px;
+  }
+
+  .categories-header h2,
+  .latest-articles-section h2 {
+    font-size: 34px;
+  }
+
+  .categories-header p,
+  .latest-articles-section p {
+    font-size: 14px;
+  }
+
+  .category-card {
+    min-height: 145px;
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .category-icon {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 14px;
+  }
+
+  .category-card h3 {
+    font-size: 14px;
+  }
+
+  /* Newsletter */
+
+  .newsletter-section {
+    padding: 55px 15px 65px;
+  }
+
+  .newsletter-card {
+    padding: 40px 20px;
+    border-radius: 20px;
+  }
+
+  .newsletter-card h2 {
+    font-size: 25px;
+  }
+
+  .newsletter-description {
+    font-size: 13px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form input,
+  .newsletter-form button {
+    width: 100%;
+  }
+
+  .newsletter-benefits {
+    gap: 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-actions .btn {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+
+  .newsletter-section {
+    padding: 40px 15px;
+  }
+
+  .newsletter-card {
+    padding: 35px 18px;
+    border-radius: 20px;
+  }
+
+  .newsletter-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+  }
+
+  .newsletter-icon i {
+    font-size: 23px;
+  }
+
+  .newsletter-card h2 {
+    font-size: 23px;
+  }
+
+  .newsletter-description {
+    margin-bottom: 25px;
+  }
+
+  .newsletter-form input,
+  .newsletter-form button {
+    height: 52px;
+  }
+
+  .newsletter-benefits {
+    font-size: 10px;
+    gap: 7px;
+    line-height: 2;
+  }
+
+  .subscriber-avatars img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-card {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,38 @@
+<section class="filter-bar" dir="rtl">
+  <div class="container">
+    <div class="filter-bar-inner">
+
+      <div class="search-box">
+        <input
+          class="search-input"
+          type="text"
+          placeholder="ابحث في المقالات..."
+        />
+        <i class="bi bi-search search-icon"></i>
+      </div>
+
+      <div class="category-pills">
+        <button
+          type="button"
+          class="cat-btn"
+          [class.active]="selectedCategory === 'all'"
+          (click)="selectCategory('all')"
+        >
+          جميع المقالات
+        </button>
+
+        @for (category of categories; track category.name) {
+          <button
+            type="button"
+            class="cat-btn"
+            [class.active]="selectedCategory === category.name"
+            (click)="selectCategory(category.name)"
+          >
+            {{ category.name }}
+          </button>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

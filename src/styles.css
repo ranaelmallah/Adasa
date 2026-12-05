@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff6900 #161616;
+  box-sizing: border-box;
+
+}
+
+body {
+  margin: 0;
+  background-color: #090909;
+  background-image:
+    linear-gradient(to right, #1b1b1b 1px, transparent 1px),
+    linear-gradient(to bottom, #1b1b1b 1px, transparent 1px);
+  background-size: 60px 60px;
+}

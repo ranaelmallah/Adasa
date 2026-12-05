@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.navbar {
+  width: 100%;
+  height: 84px;
+  background-color: #151515;
+  border: 1px solid #292929;
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1220px;
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+}
+
+/* Logo */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+}
+
+.title img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  cursor: pointer;
+
+}
+
+.title-content {
+  text-align: right;
+  cursor: pointer;
+
+}
+
+.title h2 {
+  color: #e5e5e5;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.title span {
+  display: inline-block;
+  color: #ff6900;
+  font-size: 10px;
+  padding: 2px 4px;
+}
+.links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0;
+  padding: 6px;
+  margin: 0;
+  border: 1px solid #292929;
+  border-radius: 50px;
+}
+
+.links a {
+  display: block;
+  text-decoration: none;
+  color: #a3a3a3;
+  font-size: 14px;
+  padding: 9px 22px;  
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.links a.active {
+  background-color: #ff6900;
+  color: white;
+  padding: 9px 22px;
+}
+/* Search and button */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  direction: ltr;
+}
+
+.actions i {
+  color: #888;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.read-btn {
+  background-color: #ff6900;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 10px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 15px;
+  }
+
+  .navbar-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+}
